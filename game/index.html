@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Emberfall • The Ashen Crown</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="duel.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="effects.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+<main id="stage">
+  <section id="title" aria-label="Emberfall title screen">
+    <div class="intro">
+      <div class="crest" data-icon="phoenix"></div>
+      <h1 class="gold">Emberfall</h1>
+      <div class="subtitle ornament">The Ashen Crown</div>
+      <p class="prologue">The Frost King holds the last flame.<br>Chain your cards and burn through his defenses.</p>
+      <div class="overline">Select difficulty</div>
+      <div class="modes" aria-label="Difficulty" role="group">
+        <button data-level="Ember">Ember<small>Easy</small></button>
+        <button data-level="Blaze" aria-pressed="true">Blaze<small>Normal</small></button>
+        <button data-level="Inferno">Inferno<small>Hard</small></button>
+      </div>
+      <button id="start" class="action"><span data-icon="swords"></span> Begin Duel</button>
+      <button class="quiet" data-guide><span data-icon="book"></span> How to Play</button>
+    </div>
+  </section>
+  <section id="battle" hidden aria-label="Duel">
+    <header>
+      <div class="wordmark"><span data-icon="phoenix"></span>Emberfall</div>
+      <div class="round ornament"></div>
+      <div class="mode-tag"></div>
+      <button id="restart" class="tool" title="Restart or leave (Esc)" aria-label="Restart or leave" data-icon="restart"></button>
+    </header>
+    <div id="arena"></div>
+    <div id="enemy-hand" aria-label="Frost King's hand"></div>
+    <div id="intent"></div>
+    <div class="hero" id="player"></div>
+    <div class="hero" id="enemy"></div>
+    <div id="combo" aria-label="Crownfire chain"></div>
+    <div class="table">
+      <div class="turn-label ornament" id="turn" aria-live="polite"></div>
+      <div id="energy"></div>
+      <div id="hand" aria-label="Your hand"></div>
+      <div class="end-zone">
+        <button id="end" class="action">End Turn</button>
+        <small><kbd>Space</kbd></small>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+  </section>
+  <section id="result" hidden aria-live="polite">
+    <div class="recap">
+      <div class="crest"></div>
+      <div class="overline ornament" id="result-mode"></div>
+      <h2 class="gold"></h2>
+      <p></p>
+      <div class="stats"></div>
+      <button class="action" id="again">Duel Again</button>
+      <button class="quiet" data-home>Title Screen</button>
+    </div>
+  </section>
+  <div class="controls">
+    <button id="help" class="tool" title="How to play (H)" aria-label="How to play" data-guide data-icon="book"></button>
+    <button id="audio" class="tool" title="Sound (M)" aria-label="Sound" aria-pressed="true" data-icon="sound"></button>
+  </div>
+  <canvas id="sparks" width="1280" height="800" aria-hidden="true"></canvas>
+  <div id="effects" aria-hidden="true"></div>
+  <dialog id="guide">
+    <div class="overline ornament">Field Guide</div>
+    <h2 class="gold">How to Play</h2>
+    <ol>
+      <li><b>Defeat the Frost King.</b> Bring his health to zero before he takes yours. His next card is face up.</li>
+      <li><b>Spend 3 energy.</b> Click a card or press its number to play. The blue gem shows its cost.</li>
+      <li><b>Ignite Crownfire.</b> Chain three different types, even across rounds, for <strong>10 damage through armor</strong>. Repeating a type starts a new chain with that card.</li>
+      <li><b>End your turn.</b> The king plays his revealed card. Armor lasts one enemy turn. Get a fresh hand and full energy.</li>
+    </ol>
+    <div class="types"></div>
+    <div class="shortcut">1–5 Play &nbsp; • &nbsp; Space End turn &nbsp; • &nbsp; H Guide &nbsp; • &nbsp; M Sound &nbsp; • &nbsp; Esc Menu</div>
+    <button class="action" data-close>Got It</button>
+  </dialog>
+  <dialog id="menu">
+    <div class="overline ornament">Emberfall</div>
+    <h2 class="gold">Duel Paused</h2>
+    <button class="action" data-close>Resume</button>
+    <button class="quiet" id="reset">Restart Duel</button>
+    <button class="quiet" data-home>Title Screen</button>
+  </dialog>
+</main>
+</body>
+</html>

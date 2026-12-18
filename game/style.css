@@ -1,0 +1,196 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --gold: #f4ce87;
+  --bronze: #966238;
+  --ink: #090e1a;
+  --ice: #8adfff;
+  --serif: Georgia, "Times New Roman", serif;
+  --engrave: linear-gradient(105deg,#654120,#ecbf70 15%,#82512d 28%,#ffebaa 50%,#82512d 72%,#ecbf70 85%,#654120);
+  --bevel: polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));
+}
+body { margin:0; background:#030509; color:#ffeed4; font:18px/1.35 "Segoe UI",Arial,sans-serif; overflow:hidden; user-select:none }
+body::before { content:""; position:fixed; inset:-40px; background:url(art/legends.png) center/cover; filter:blur(30px) brightness(.26) }
+button { font:inherit; color:inherit; background:none; border:none; padding:0; cursor:pointer; transition:filter .2s, color .2s, transform .2s }
+button:hover { filter:brightness(1.22) }
+button:focus-visible { outline:3px solid #fff3a6; outline-offset:4px }
+button:disabled { cursor:default }
+button:active:not(:disabled) { transform:scale(.97) }
+svg { width:1em; height:1em; vertical-align:-.12em; flex-shrink:0 }
+h1,h2,p { margin:0 }
+[hidden] { display:none !important }
+#stage { width:1280px; height:800px; position:absolute; top:50%; left:50%; isolation:isolate; overflow:hidden; background:var(--ink); box-shadow:0 0 80px #000 }
+section,#sparks,#effects { position:absolute; inset:0; overflow:hidden }
+#sparks,#effects { pointer-events:none; z-index:7 }
+#effects { z-index:8 }
+.gold {
+  background:linear-gradient(#fff8cf 15%, #fff1be 32%, #ffe6a0 48%, #d88a40 53%, #ffd27a 74%, #b26322 90%);
+  background-clip:text; color:transparent; filter:drop-shadow(0 3px 1px #572109) drop-shadow(0 6px 7px #000);
+  font: bold 96px/1.06 var(--serif); letter-spacing:2px; text-transform:uppercase;
+}
+.ornament { display:flex; align-items:center; justify-content:center; gap:17px; text-transform:uppercase; color:var(--gold) }
+.ornament::before,.ornament::after { content:""; width:82px; height:9px; background:linear-gradient(to right,transparent,var(--gold)); clip-path:polygon(0 44%,88% 44%,94% 0,100% 50%,94% 100%,88% 56%,0 56%) }
+.ornament::after { transform:rotate(180deg) }
+.overline,.mode-tag,.hero-name small,.types,.hint,kbd,.stats,.modes small { font:600 13px/1.3 "Segoe UI",Arial,sans-serif; letter-spacing:2px; text-transform:uppercase }
+.action {
+  width:284px; height:62px; position:relative; isolation:isolate; display:flex; align-items:center; justify-content:center; gap:14px;
+  background:var(--engrave); clip-path:var(--bevel); text-transform:uppercase; letter-spacing:2px;
+  font:bold 21px var(--serif); color:#fff4d0; text-shadow:0 2px 3px #3a0d02; margin:0 auto;
+}
+.action::before,.action::after { position:absolute; content:""; inset:2px; clip-path:var(--bevel); z-index:-1 }
+.action::before { background:radial-gradient(ellipse at 50% 120%, #ff9e32, transparent 65%),linear-gradient(#ed6023,#af2e0e 48%,#87210c 53%,#bf470c); box-shadow:inset 0 0 0 2px #641807,inset 0 0 16px #430601 }
+.action::after { inset:5px; border-block:1px solid #ffc884a6 }
+.action:hover,.action:focus-visible { filter:brightness(1.25) drop-shadow(0 0 10px #ec813d); color:white }
+.quiet { display:block; margin:22px auto 0; color:#ffe1af; font:19px var(--serif); letter-spacing:1px }
+.quiet svg { margin-right:6px }
+.controls { position:absolute; top:10px; right:19px; display:flex; gap:10px; z-index:6 }
+.tool { border:1px solid #96724a; color:var(--gold); background:linear-gradient(#272531,#0b0d16); border-radius:50%; width:36px; height:36px; font-size:18px; box-shadow:inset 0 0 0 3px #0e101a,0 3px 8px #0007 }
+.tool:hover { color:#fff1bb; border-color:#fcdc8e }
+.tool[aria-pressed=false] { color:#a69c92 }
+#title,#result { background:linear-gradient(90deg,#050817a6 22%,transparent 65%),url(art/legends.png) center/cover }
+.intro,.recap { text-align:center; position:absolute; top:73px; left:20px; width:688px; text-shadow:0 2px 5px black; animation:arrive .64s ease-out }
+.crest { color:#ffcd6f; height:111px; font-size:111px; display:flex; align-items:center; justify-content:center; filter:drop-shadow(0 0 18px #ed661b92) }
+.crest::before,.crest::after { content:""; position:absolute; width:84px; height:84px; border:1px solid #ffc56180; border-radius:50% }
+.crest::after { width:76px; height:76px; border-style:dotted }
+.crest svg { position:relative; z-index:1 }
+.intro h1 { font-size:91px; letter-spacing:1px; text-shadow:none }
+.subtitle { font:21px var(--serif); letter-spacing:8px; margin:10px 0 30px }
+.prologue { font:italic 21px/1.5 var(--serif); color:#f8e6d0; margin-bottom:46px }
+.intro .overline { color:#dbbc88; font-size:14px; letter-spacing:4px }
+.modes { margin:15px auto 28px; display:flex; justify-content:center; gap:12px }
+.modes button { width:131px; height:74px; font:22px var(--serif); border:1px solid #94765199; box-shadow:inset 0 0 0 3px #0d101b; background:linear-gradient(#22202a,#0e1019); color:#cebeac }
+.modes small { display:block; font-size:11px; margin-top:5px; opacity:.86 }
+.modes [aria-pressed=true] { position:relative; color:#ffdfa1; background:linear-gradient(#854320,#3d1d13); border-color:#ffcd7b; box-shadow:0 0 24px #ff864331,inset 0 0 0 3px #3b1a12,inset 0 0 0 4px #ffb66870 }
+.modes [aria-pressed=true]::before { content:""; position:absolute; width:9px; height:9px; background:#ffb444; border:1px solid #fff1bc; transform:translateX(-50%) rotate(45deg); top:-6px; left:50%; box-shadow:0 0 10px #ffa452 }
+#battle header { position:relative; z-index:4; height:56px; background:linear-gradient(180deg,#171820,#070b14); border-bottom:1px solid #ae8552; box-shadow:0 2px 12px #000a; display:flex; align-items:center; padding-inline:24px 111px; gap:20px }
+.wordmark { font:bold 26px var(--serif); letter-spacing:3px; color:#ffd999; text-transform:uppercase; display:flex; align-items:center; gap:10px }
+.wordmark svg { color:#ffab45; font-size:38px }
+.round { position:absolute; left:50%; transform:translateX(-50%); font:bold 20px var(--serif); letter-spacing:4px }
+.mode-tag { margin-left:auto; color:#e9c996; padding-right:18px; border-right:1px solid #66513e }
+#arena { position:absolute; top:54px; left:-9px; width:1298px; height:480px; background:linear-gradient(transparent 44%,#090a1559 55%,#070812ee 83%),url(art/arena.png) center top/100% auto no-repeat }
+.hero { position:absolute; top:332px; width:356px; text-align:center; filter:drop-shadow(0 3px 5px #000b) }
+#player { left:49px }
+#enemy { right:49px }
+.hero-name { font:bold 31px var(--serif); letter-spacing:.6px; color:#fff4d5; display:flex; align-items:center; gap:12px; justify-content:center; text-shadow:0 2px 4px #000,0 2px 10px #000 }
+.hero-name small { color:#ffd998; border:1px solid #99622d; background:#3a190fdb; padding:2px 7px; font-size:12px; letter-spacing:1px }
+#enemy .hero-name small { color:#a3e2ff; border-color:#437aa8; background:#0a1a35 }
+.armor:not(:empty) { font:bold 21px var(--serif); color:#a8efff; display:flex; gap:4px; align-items:center }
+.armor:empty { display:none }
+.life { position:relative; height:32px; margin-top:10px; border:2px solid #e4b865; background:#291a26; box-shadow:0 0 0 2px #3c2b1f,0 0 0 3px #ad8850,0 4px 10px #070710; border-radius:3px }
+.life::after { position:absolute; content:""; inset:0; background:repeating-linear-gradient(90deg,transparent 0 9.7%,#210f1859 9.8% 10%); box-shadow:inset 0 0 8px #12040b; z-index:1 }
+.fill { height:100%; background:linear-gradient(#ff8b6a,#e92c24 37%,#a80918 65%,#e02b24); transition:width .45s ease-out }
+.life b { position:absolute; inset:0; color:white; font:bold 22px/28px var(--serif); letter-spacing:1px; text-shadow:1px 2px 2px #26000a,-1px -1px 2px #26000a; z-index:2 }
+.heart { position:absolute; top:-10px; left:-15px; height:47px; width:47px; border-radius:50%; background:radial-gradient(#931021,#320d1f 60%,#100c12); border:2px solid #ffc66c; color:#ff6b55; box-shadow:0 0 0 2px #432e20,0 2px 5px black; display:grid; place-items:center; font-size:26px; z-index:3 }
+#enemy .heart { left:auto; right:-15px }
+.heart svg { filter:drop-shadow(0 2px 1px #030308) }
+#enemy-hand { position:absolute; top:73px; left:50%; width:344px; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; gap:5px; height:127px }
+.back { width:78px; height:112px; border-radius:7px; border:2px solid #a9c9dd; background:repeating-conic-gradient(from 45deg,#080e22 0 25%,#101f36 25% 50%) 0/14px 14px; position:relative; box-shadow:inset 0 0 0 3px #13253a,inset 0 0 0 4px #6093ab,0 4px 10px #000; display:grid; place-items:center }
+.back::before,.back::after { position:absolute; content:""; width:47px; height:47px; border:1px solid #91c4e1; transform:rotate(45deg) skew(-7deg,-7deg); background:#0b233c }
+.back::after { width:39px; height:39px; border-color:#477da7 }
+.back i { display:grid; place-items:center; z-index:1; color:#93dcff; font-size:35px; filter:drop-shadow(0 0 7px #4dc1ff) }
+.back:first-child { transform:rotate(-10deg) translateY(8px) }
+.back:nth-child(3) { transform:rotate(4deg) }
+.back:last-child { transform:rotate(10deg) translateY(8px) }
+#intent { position:absolute; top:216px; left:50%; transform:translateX(-50%); text-align:center; padding:10px 30px 13px; min-width:310px; background:linear-gradient(90deg,transparent,#061529f5 12% 88%,transparent); border-image:linear-gradient(90deg,transparent,#7ab8e7,transparent) 1; border-block:1px solid; font:bold 23px var(--serif); text-shadow:0 2px 2px black; color:#fff }
+#intent .overline { color:var(--ice); margin-bottom:4px; letter-spacing:3px }
+#intent b { color:#ffae80; margin-left:10px; font-size:21px }
+#intent svg { margin:0 4px }
+#combo { position:absolute; top:307px; width:420px; left:430px; text-align:center; text-shadow:0 2px 4px #000,0 0 6px #000 }
+#combo .ornament { font:bold 18px var(--serif); letter-spacing:3px; color:#ffe1a0 }
+.chain { display:flex; justify-content:center; align-items:center; margin:15px auto 12px }
+.chain em { height:2px; width:42px; background:var(--engrave) }
+.socket { display:grid; place-items:center; height:33px; width:33px; border:2px solid #d2a55c; transform:rotate(45deg); background:#101422; box-shadow:0 0 0 2px #2b1e1d,inset 0 0 0 3px #171521,inset 0 0 0 4px #926132 }
+.socket svg { transform:rotate(-45deg); font-size:23px; color:var(--tone); filter:drop-shadow(0 0 6px currentColor) }
+.socket:has(svg) { border-color:var(--tone); box-shadow:0 0 20px var(--tone) }
+.socket i { background:#c9a067; width:7px; height:7px }
+.reward { font:17px var(--serif); color:#fff0d3 }
+.reward b { color:#ff9f3d; margin:0 4px }
+.table { position:absolute; bottom:0; left:0; right:0; height:355px; background:radial-gradient(ellipse at 50% -50%,#473124,transparent 64%),repeating-linear-gradient(45deg,#15182733 0 1px,transparent 1px 6px),linear-gradient(#151927,#080b13 85%); border-top:1px solid #775335; box-shadow:0 -6px 25px #0706109c }
+.table::before { content:""; position:absolute; height:5px; inset:-3px 0 auto; background:linear-gradient(#866745,#332315,#b58953,#19110f) }
+.turn-label { position:relative; margin:-22px auto 0; width:386px; height:44px; background:linear-gradient(#422c20,#181319); box-shadow:inset 0 0 0 2px #d7a563,inset 0 0 0 5px #1f1510,inset 0 0 0 6px #755031; font:bold 22px var(--serif); letter-spacing:3px; color:#ffdd96; clip-path:polygon(0 0,100% 0,91% 100%,9% 100%) }
+.turn-label::before,.turn-label::after { width:52px }
+.winter .turn-label { color:var(--ice); background:#102339; font-size:18px; letter-spacing:2px; gap:8px }
+#energy,.end-zone { position:absolute; top:114px; width:164px; text-align:center; font:bold 16px var(--serif); text-transform:uppercase; letter-spacing:2px; color:#f4cf91 }
+#energy { left:4px; top:99px }
+.orb { border:3px solid #ecc179; width:99px; height:99px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:auto; background:radial-gradient(circle at 39% 18%,#ccfaff 0%,#309ee8 15%,#12479c 43%,#111459 68%,#42a7f4 85%); box-shadow:0 0 0 3px #39281c,0 0 0 4px #a37948,0 0 35px #128aff80,inset 0 0 10px 4px #07182f; font:bold 45px var(--serif); color:white; text-shadow:0 2px 4px #000 }
+.orb small { font-size:23px; letter-spacing:0; margin-top:12px; color:#e5f6ff }
+.orb svg { color:#c6f4ff; font-size:24px; margin-right:2px; filter:drop-shadow(0 1px 3px #013460) }
+.gems { display:flex; gap:10px; justify-content:center; margin:13px 0 9px }
+.gems i { width:13px; height:13px; transform:rotate(45deg); border:1px solid #b5d0e5; background:#192033 }
+.gems .lit { background:linear-gradient(135deg,#c3ffff,#00ceff,#0e3bd5); box-shadow:0 0 12px #078aff }
+.end-zone { right:6px; top:147px }
+#end { width:146px; height:58px; font-size:18px; letter-spacing:.7px; margin-bottom:12px }
+#end.ready { animation:glow 1.4s ease-in-out infinite alternate }
+kbd { display:inline-block; font:600 12px/18px "Segoe UI",sans-serif; letter-spacing:1px; border:1px solid #9e8767; border-radius:4px; padding:1px 9px; color:#e7d8bc; background:#100f16 }
+.hint { position:absolute; bottom:9px; width:100%; text-align:center; letter-spacing:1px; color:#dec8a5; font-size:13px; text-transform:none }
+#hand { position:absolute; width:100%; top:42px; display:flex; align-items:center; justify-content:center; gap:9px; pointer-events:none }
+#hand .card { pointer-events:auto; transform:translateY(var(--dip)) rotate(var(--angle)); transform-origin:center 78% }
+.busy #hand .card,.busy #end { pointer-events:none }
+[data-type="Attack"] { --tone:#ff885d; --hue:#6d1d13 }
+[data-type="Guard"] { --tone:#7bdcff; --hue:#0b4379 }
+[data-type="Heal"] { --tone:#8bf3a4; --hue:#135139 }
+[data-type="Arcane"] { --tone:#e09fff; --hue:#592085 }
+[data-rarity="Common"] { --edge:#dbe3de; --rim:#71828d }
+[data-rarity="Rare"] { --edge:#78dcff; --rim:#1875cb }
+[data-rarity="Epic"] { --edge:#efa7ff; --rim:#9544e8 }
+[data-rarity="Legendary"] { --edge:#ffdd81; --rim:#f48b14 }
+.card {
+  position:relative; flex:none; display:block; width:176px; height:247px; border-radius:11px; padding:0;
+  background:linear-gradient(147deg,#fff3c8,var(--rim) 22%,var(--edge) 41%,var(--rim) 66%,var(--edge) 87%,var(--rim));
+  box-shadow:0 5px 15px #000b,0 0 0 1px #050609,0 0 12px color-mix(in srgb,var(--rim) 34%,transparent);
+  font-family:var(--serif); text-align:center; isolation:isolate; color:white;
+}
+.card::before { position:absolute; content:""; inset:3px; border-radius:8px; z-index:-1; background:radial-gradient(ellipse at 50% 36%,var(--hue),#12111b 82%); border:2px solid #17131a; box-shadow:inset 0 0 0 1px var(--edge),inset 0 -15px 24px #07081099 }
+.illustration { position:absolute; top:7px; left:7px; width:162px; height:123px; border-radius:6px 6px 0 0; background:url(art/codex.png) 0 0/410% auto; box-shadow:inset 0 -10px 18px #07091485; border-bottom:2px solid var(--edge) }
+.cost { position:absolute; display:grid; place-items:center; left:-5px; top:-5px; width:46px; height:46px; border-radius:50%; font:bold 30px var(--serif); color:white; text-shadow:0 2px 2px #051435; border:2px solid #f9d68f; background:radial-gradient(circle at 36% 22%,#80e5ff,#136ac4 35%,#0d2669 65%,#339be5); box-shadow:0 0 0 2px #2b1f1d,0 3px 5px #060818,inset 0 0 0 2px #062957 }
+.rarity { position:absolute; top:119px; right:15px; width:17px; height:17px; background:conic-gradient(from 45deg,var(--rim),var(--edge),var(--rim),#fff,var(--rim)); border:1px solid #fff6d7; box-shadow:0 0 0 2px #2c1921,0 0 12px var(--rim); transform:rotate(45deg) }
+.card-name,.type,.description { position:absolute; left:9px; right:9px; text-align:center; text-shadow:0 1px 3px #000 }
+.card-name { top:136px; font:bold 21px/24px var(--serif); color:#fff1d3 }
+.type { top:165px; display:flex; align-items:center; justify-content:center; gap:5px; font:700 12px/16px "Segoe UI",Arial,sans-serif; text-transform:uppercase; letter-spacing:1.5px; color:var(--tone) }
+.type svg { font-size:16px }
+.type::after,.type::before { content:""; width:21px; height:1px; background:var(--tone); opacity:.55 }
+.description { top:184px; padding-inline:3px; font:17px/20px var(--serif); height:42px; align-content:center }
+.description b { color:var(--tone); font-size:19px }
+.card kbd { position:absolute; left:50%; transform:translateX(-50%); bottom:-10px; padding:0; width:24px; height:22px; line-height:20px; font-size:14px; color:#ffeaca; border-color:var(--edge) }
+#hand .card[aria-disabled=true] { filter:saturate(.36) brightness(.68); cursor:not-allowed }
+#hand .card:is(:hover,:focus-visible,.casting) { transform-origin:center 20%; transform:translateY(-5px) scale(1.105); z-index:4; box-shadow:0 0 0 2px var(--edge),0 0 29px var(--rim),0 10px 25px black; filter:brightness(1.08) }
+#hand .card.casting { transform:translateY(-6px) scale(1.14); box-shadow:0 0 0 2px #fff6c5,0 0 24px var(--rim),0 0 56px var(--rim); transition-duration:.09s }
+#hand .spent { opacity:0 }
+.card.revealed { zoom:.55; z-index:2; box-shadow:0 0 23px #89dbff94; transform:rotate(-3deg) }
+.card.flying { position:absolute; left:552px; top:161px; box-shadow:0 0 32px var(--rim) }
+.dealt { animation:deal .44s calc(var(--i) * 65ms) backwards cubic-bezier(.22,.8,.42,1.16) }
+.winter .revealed { visibility:hidden }
+.winter #hand { opacity:.55 }
+.float { position:absolute; top:224px; font:bold 57px var(--serif); color:white; text-shadow:0 2px 3px black,0 0 12px #011023 }
+.hurt { color:#fff0cf; -webkit-text-stroke:1px #8e240a; text-shadow:0 3px 5px #630200,0 0 20px red }
+.block { color:#97eaff; font-size:43px }
+.heal { color:#92ffab }
+.ignition { position:absolute; top:313px; left:415px; width:450px; background:radial-gradient(ellipse,#ac3510 17%,#3e120bed 51%,transparent 72%); text-align:center; font:bold 30px/110px var(--serif); text-transform:uppercase; color:#ffe9ac; text-shadow:0 1px 2px #410005,0 0 13px orange }
+#result { background:linear-gradient(90deg,#050611f2 9%,#1b1017a1 47%,transparent 66%),url(art/legends.png) 80% center/auto 120% }
+#result.defeat { background:linear-gradient(90deg,#050815 0%,#060f1ec9 41%,transparent 72%),url(art/arena.png) right center/auto 100% }
+.recap { top:110px }
+.recap h2 { font-size:117px; margin:10px 0; text-shadow:none }
+.recap p { font:italic 24px var(--serif) }
+.recap .overline { font-size:17px; margin-top:14px }
+.defeat :is(.crest,.overline) { color:#a5eaff; filter:drop-shadow(0 0 19px #308eff99) }
+.defeat h2 { background-image:linear-gradient(white 20%,#abeaff 50%,#5288c2 54%,#b1edff 76%,#4074ae); filter:drop-shadow(0 3px 0 #12325d) }
+.stats { display:flex; justify-content:center; margin:41px auto 36px; padding:16px 0; width:540px; border-block:1px solid #e4bc7759; background:#090b1680; color:#eac892; letter-spacing:1px }
+.stats div { width:132px }
+.stats div + div { border-left:1px solid #ad825d69 }
+.stats b { display:block; font:36px var(--serif); color:#fff6d5; margin-bottom:6px }
+dialog { width:650px; border:1px solid #d59a51; padding:36px 46px; text-align:center; background:radial-gradient(ellipse at top,#30242b,#0c111e 60%); color:#f8ebd9; box-shadow:inset 0 0 0 5px #070912,inset 0 0 0 6px #976335,0 20px 90px black; max-height:94vh; max-width:94vw }
+dialog::backdrop { background:#01030bd9; backdrop-filter:blur(5px) }
+dialog h2.gold { font-size:46px; margin:12px auto 26px }
+dialog ol { text-align:left; padding-left:23px; font-size:17px; line-height:1.45 }
+dialog li { margin-bottom:12px; padding-left:5px }
+dialog b,dialog strong,li::marker { color:#ffcd83 }
+.types { display:flex; justify-content:space-around; margin:22px auto }
+.types span { color:var(--tone) }
+.types svg { font-size:20px; margin-right:5px; vertical-align:-5px }
+.shortcut { color:#c2c7d7; font-size:14px; margin-bottom:24px }
+@keyframes glow { to { filter:brightness(1.45) } }
+@keyframes arrive { from { opacity:0; transform:translateY(16px) } }
+@keyframes deal { from { opacity:0; transform:translate(370px,210px) rotate(32deg) rotateY(140deg) scale(.55) } }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important }
+}
